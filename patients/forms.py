@@ -1,35 +1,29 @@
 from django import forms
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
 from .models import Patient
 
-class PatientForm(forms.ModelForm):
-    dob = forms.DateField(
-        widget=forms.DateInput(attrs={
-            'type': 'date',
-            'class': 'form-control',
-            'placeholder': 'Date of Birth'
-        })
-    )
+class PatientRegistrationForm(UserCreationForm):
+    # Patient-specific fields
+    name = forms.CharField(max_length=100, widget=forms.TextInput(attrs={'placeholder': 'Full Name'}))
+    dob = forms.DateField(widget=forms.DateInput(attrs={
+        'type': 'date',
+        'class': 'form-control',
+        'placeholder': 'Date of Birth'
+    }))
+    gender = forms.ChoiceField(choices=[('Male', 'Male'), ('Female', 'Female'), ('Other', 'Other')],
+                               widget=forms.Select(attrs={'placeholder': 'Select Gender'}))
+    email = forms.EmailField(widget=forms.EmailInput(attrs={'placeholder': 'Email Address'}))
+    phone = forms.CharField(max_length=15, widget=forms.TextInput(attrs={'placeholder': 'Phone Number'}))
+    address = forms.CharField(widget=forms.Textarea(attrs={'placeholder': 'Residential Address'}))
+    city = forms.CharField(max_length=50, initial='', widget=forms.TextInput(attrs={'placeholder': 'City'}))
+    state = forms.CharField(max_length=50, initial='', widget=forms.TextInput(attrs={'placeholder': 'State'}))
+    pin_code = forms.CharField(max_length=20, initial='', widget=forms.TextInput(attrs={'placeholder': 'PIN Code'}))
+    country = forms.CharField(max_length=50, initial='', widget=forms.TextInput(attrs={'placeholder': 'Country'}))
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        # Override default values with empty initial values
-        for field in ['city', 'state', 'pin_code', 'country']:
-            self.fields[field].initial = ''
-        
-        # Add placeholders for all fields
-        self.fields['name'].widget.attrs.update({'placeholder': 'Full Name'})
-        self.fields['gender'].widget.attrs.update({'placeholder': 'Select Gender'})
-        self.fields['email'].widget.attrs.update({'placeholder': 'Email Address'})
-        self.fields['phone'].widget.attrs.update({'placeholder': 'Phone Number'})
-        self.fields['address'].widget.attrs.update({'placeholder': 'Residential Address'})
-        self.fields['city'].widget.attrs.update({'placeholder': 'City'})
-        self.fields['state'].widget.attrs.update({'placeholder': 'State'})
-        self.fields['pin_code'].widget.attrs.update({'placeholder': 'PIN Code'})
-        self.fields['country'].widget.attrs.update({'placeholder': 'Country'})
+    class Meta(UserCreationForm.Meta):# type: ignore
 
-    class Meta:
-        model = Patient
-        fields = [
-            'name', 'dob', 'gender', 'email', 'phone',
-            'address', 'city', 'state', 'pin_code', 'country'
-        ]
+        model = User
+        fields = ['username', 'password1', 'password2',
+                  'name', 'dob', 'gender', 'email', 'phone',
+                  'address', 'city', 'state', 'pin_code', 'country']
