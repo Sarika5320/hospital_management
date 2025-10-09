@@ -1,0 +1,29 @@
+<section id="our-team" class="py-5">
+  <div class="container">
+
+    {% if team %}
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for doctor in team %}
+          <div class="col">
+            <div class="card h-100 shadow-sm border-0 text-center team-card">
+              {% if doctor.photo %}
+                <img src="{{ doctor.photo.url }}" class="card-img-top" alt="{{ doctor.full_name }}"
+                     style="object-fit: cover; height: 280px; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;">
+              {% endif %}
+              <div class="card-body px-4">
+                <h5 class="fw-semibold text-purple">{{ doctor.full_name }}</h5>
+                <p class="text-muted">{{ doctor.specialization }}</p>
+                {% if doctor.id %}
+                
+                  <a href="{% url 'doctors:doctor-detail' doctor.pk %}" class="btn btn-outline-purple btn-sm mt-3 w-100">View Profile</a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-center text-muted">No doctors available at the moment.</p>
+    {% endif %}
+  </div>
+</section>

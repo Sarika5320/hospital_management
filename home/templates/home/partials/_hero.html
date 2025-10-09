@@ -1,0 +1,11 @@
+<section class="bg-light py-5">
+  <div class="container text-center">
+    <h1 class="display-5 fw-bold text-primary">Welcome to AshaVita Hospital</h1>
+    <p class="lead text-muted">
+      Your trusted digital healthcare partner. Book appointments, manage records, and access care—all in one place.
+    </p>
+    <a href="{% url 'accounts:login' %}?next={% url 'doctors:doctor-list' %}" class="btn btn-primary btn-lg mt-3">
+      <i class="bi bi-calendar-plus"></i> Book Appointment
+    </a>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+/* navbar.css — Navbar layout, links, dropdowns, responsive collapse */
+
+.navbar {
+  background-color: #85BAA1;
+  padding: 0.5rem 1rem;
+}
+
+.navbar-brand {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: white;
+  letter-spacing: 0.5px;
+}
+
+.navbar-nav {
+  display: flex !important;
+  gap: 1rem;
+}
+
+.navbar-nav .nav-link {
+  color: white !important;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: #003366 !important;
+  border-bottom: 2px solid white;
+}
+
+.btn-primary,
+.btn-outline-primary {
+  font-weight: 500;
+  padding: 0.4rem 1rem;
+}
+
+.dropdown-menu {
+  background-color: #85BAA1;
+  border: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-menu a {
+  font-size: 0.95rem;
+  color: white;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+}
+
+.dropdown-menu a:hover {
+  background-color: #003366;
+}

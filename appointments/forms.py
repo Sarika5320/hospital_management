@@ -11,3 +11,8 @@ class AppointmentForm(forms.ModelForm):
             'time': forms.TimeInput(attrs={'type': 'time', 'class': 'form-control'}),
             'doctor': forms.Select(attrs={'class': 'form-control'}),
         }
+
+class AppointmentScheduleForm(forms.ModelForm):
+    class Meta:
+        model = Appointment
+        fields = ['doctor', 'date', 'time']

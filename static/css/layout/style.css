@@ -1,0 +1,82 @@
+/* style.css — Layout-wide resets, containers, cards, buttons, utility classes */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: #624CAB;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #85BAA1;
+}
+
+.btn-primary {
+  background-color: #624CAB;
+  border-color: #624CAB;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #85BAA1;
+  border-color: #85BAA1;
+  color: #003366;
+}
+
+.container-fluid {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.section {
+  padding: 4rem 0;
+}
+
+.card.h-100 {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-img-top {
+  height: 220px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+
+.card-body {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.soft-card:hover {
+  box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+  transition: all 0.3s ease;
+}
+
+
+.text-muted {
+  color: #6c757d !important;
+}
+
+.text-primary {
+  color: #624CAB !important;
+}
+
+.bg-light {
+  background-color: #FAFAFF !important;
+}

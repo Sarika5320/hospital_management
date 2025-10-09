@@ -1,0 +1,45 @@
+{% load static %}
+
+<footer class="pt-4 pb-3 mt-5">
+  
+    <div class="row">
+
+      <!-- Branding -->
+      <div class="col-md-4 mb-3">
+        <h5 class="footer-brand ps-4">
+          AshaVita Hospital
+        </h5>
+        <p class="ps-4">Your trusted digital healthcare partner. Secure, scalable, and patient-centric.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-4 mb-3">
+        <h6 class="text-uppercase">Quick Links</h6>
+        <ul class="list-unstyled">
+          <li><a href="{% url 'home:home' %}" class="text-decoration-none">Home</a></li>
+          <li><a href="{% url 'patients:patient-register' %}" class=" text-decoration-none">Register</a></li>
+          <li><a href="{% url 'accounts:login' %}" class=" text-decoration-none">Login</a></li>
+          <li><a href="{% url 'doctors:doctor-dashboard' %}" class=" text-decoration-none">Doctor Portal</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-4 mb-3">
+        <h6 class="text-uppercase">Contact Us</h6>
+        <p><i class="bi bi-envelope"></i> support@ashavitahospital.com</p>
+        <p><i class="bi bi-telephone"></i> +91 98765 43210</p>
+        <div>
+          <a href="#" class="text-light me-2"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-light me-2"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="text-light"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="border-light">
+    <div class="text-center">
+      <p class="mb-0">&copy; 2025 AshaVita-Hospital. All rights reserved.</p>
+    </div>
+  
+</footer>

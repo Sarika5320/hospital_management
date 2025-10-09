@@ -1,0 +1,35 @@
+/* homepage.css — Hero section, smooth scroll, section spacing */
+
+.hero-section {
+  background-color: #CEEDDB;
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.hero-section h1 {
+  color: #624CAB;
+}
+
+.hero-section p {
+  color: #6E8894;
+}
+
+.hero-section .btn {
+  background-color: #85BAA1;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+}
+
+.hero-section .btn:hover {
+  background-color: #624CAB;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  padding: 60px 0;
+}

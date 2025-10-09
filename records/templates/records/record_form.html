@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Create Medical Record</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <div class="form-group">
+            {{ form.patient.label_tag }}
+            {{ form.patient }}
+            {{ form.patient.errors }}
+        </div>
+
+        <div class="form-group">
+            {{ form.diagnosis.label_tag }}
+            {{ form.diagnosis }}
+            {{ form.diagnosis.errors }}
+        </div>
+
+        <div class="form-group">
+            {{ form.treatment_plan.label_tag }}
+            {{ form.treatment_plan }}
+            {{ form.treatment_plan.errors }}
+        </div>
+
+        <div class="form-group">
+            {{ form.notes.label_tag }}
+            {{ form.notes }}
+            {{ form.notes.errors }}
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Record</button>
+    </form>
+</div>
+{% endblock %}

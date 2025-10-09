@@ -1,0 +1,24 @@
+{% extends 'home/base.html' %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <h2 class="fw-bold text-purple mb-4">Departments</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      {% for dept in departments %}
+        <div class="col">
+          <div class="bg-white text-center p-4 shadow-sm rounded h-100 d-flex flex-column justify-content-between">
+            {% if dept.icon %}
+              <img src="{{ dept.icon.url }}" alt="{{ dept.name }}" style="height: 60px;" class="mb-3">
+            {% endif %}
+            <h5 class="fw-semibold text-purple">{{ dept.name }}</h5>
+            {% if dept.description %}
+              <p class="small text-muted">{{ dept.description }}</p>
+            {% endif %}
+            <a href="{% url 'departments:detail' dept.id %}" class="btn btn-outline-primary mt-3">Explore</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

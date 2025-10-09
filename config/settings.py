@@ -1,21 +1,15 @@
-
-
 from pathlib import Path
+import os
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
 
 SECRET_KEY = 'django-insecure-2a5u_ax#h9c9d=vfz&2i&y&45n(rmy6)51r$o^wwyn3h6kj)i8'
 
-# SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
 ALLOWED_HOSTS = []
 
-
 # Application definition
-
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -27,17 +21,24 @@ INSTALLED_APPS = [
     'doctors',
     'admins',
     'home',
-    'appointments'
+    'appointments',
+    'records',
+    'accounts',
+    'departments',
+    'adminpanel',
+
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',  # ✅ Added for i18n support
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -59,10 +60,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
-
 # Database
-# https://docs.djangoproject.com/en/5.2/ref/settings/#databases
-
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
@@ -74,48 +72,57 @@ DATABASES = {
     }
 }
 
-
-
 # Password validation
-# https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
-
 AUTH_PASSWORD_VALIDATORS = [
-    {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
-    },
+    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
-
 # Internationalization
-# https://docs.djangoproject.com/en/5.2/topics/i18n/
-
 LANGUAGE_CODE = 'en-us'
-
+USE_I18N = True
+USE_L10N = True
+USE_TZ = True
 TIME_ZONE = 'UTC'
 
-USE_I18N = True
+# Static files
+STATIC_URL = '/static/'
 
-USE_TZ = True
+STATICFILES_DIRS = [
+    BASE_DIR / 'static', # Global static folder (root-level)
+
+    # App-level static folders (conditionally included if they exist)
+    *(path for path in [
+        BASE_DIR / 'home' / 'static',
+        BASE_DIR / 'patients' / 'static',
+        BASE_DIR / 'doctors' / 'static',
+        BASE_DIR / 'admins' / 'static',
+        BASE_DIR / 'appointments' / 'static',
+        BASE_DIR / 'records' / 'static',
+        BASE_DIR / 'accounts' / 'static',
+    ] if path.exists())
+]
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+# Media files
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+
+# Custom user model
+AUTH_USER_MODEL = 'accounts.CustomUser'
+
+# Redirects
+LOGIN_REDIRECT_URL = 'patients:dashboard'
+LOGOUT_REDIRECT_URL = 'home:home'
 
 # Default primary key field type
-# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
-
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-LOGIN_REDIRECT_URL = 'appointments:list'
-LOGOUT_REDIRECT_URL = 'login'
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+DEFAULT_FROM_EMAIL = 'noreply@ehospitality.com'

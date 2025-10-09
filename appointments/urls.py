@@ -1,19 +1,26 @@
-
 from django.urls import path
-from .views import (
+from appointments.views import (
     AppointmentCreateView,
     AppointmentUpdateView,
-    AppointmentDeleteView,
-    AppointmentListView
+    AppointmentCancelView,
+    AppointmentHistoryView,
 )
+
 from django.views.generic import TemplateView
 
 app_name = 'appointments'
 
 urlpatterns = [
-    path('book/', AppointmentCreateView.as_view(), name='book'),
+    
+    # Book a new appointment with a specific doctor
+    path('create/<int:doctor_id>/', AppointmentCreateView.as_view(), name='book'),
+
+    # Reschedule an existing appointment
     path('reschedule/<int:pk>/', AppointmentUpdateView.as_view(), name='reschedule'),
-    path('cancel/<int:pk>/', AppointmentDeleteView.as_view(), name='cancel'),
-    path('list/', AppointmentListView.as_view(), name='list'),
-    path('success/', TemplateView.as_view(template_name='appointments/success.html'), name='success'),
+
+    # Cancel an appointment (POST only)
+    path('cancel/<int:pk>/', AppointmentCancelView.as_view(), name='cancel'),
+
+    # View patient's appointment history
+    path('history/', AppointmentHistoryView.as_view(), name='appointment-history'),
 ]

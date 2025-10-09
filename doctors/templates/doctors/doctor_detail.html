@@ -1,0 +1,29 @@
+{% extends 'home/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-start">
+      <div class="col-md-8">
+        <h2 class="fw-bold text-purple">{{ doctor.full_name }}</h2>
+        <p class="text-muted">{{ doctor.specialization }} – {{ doctor.department.name }}</p>
+
+        {% if doctor.photo %}
+          <img src="{{ doctor.photo.url }}" alt="{{ doctor.full_name }}" class="img-fluid mb-4" style="max-height: 300px;">
+        {% else %}
+          <img src="{% static 'images/default-doctor.png' %}" alt="Default doctor" class="img-fluid mb-4" style="max-height: 300px;">
+        {% endif %}
+
+        <p>{{ doctor.bio }}</p>
+        <p><strong>Email:</strong> {{ doctor.email }}</p>
+        <p><strong>Phone:</strong> {{ doctor.phone }}</p>
+      </div>
+
+      <div class="col-md-4 text-md-end mt-4 mt-md-0">
+        <a href="{% url 'appointments:book' doctor.id %}" class="btn btn-primary btn-lg">Book Appointment</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

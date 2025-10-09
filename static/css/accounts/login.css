@@ -1,0 +1,58 @@
+/* login.css — Login/register modal, buttons, alerts, form styling */
+
+.bg-cambridge {
+  background-color: #A3C1AD;
+}
+
+.text-purple {
+  color: #6A0DAD;
+}
+
+.bg-purple {
+  background-color: #6A0DAD;
+  color: #fff;
+}
+
+.btn-purple {
+  background-color: #6A0DAD;
+  color: #fff;
+  border: none;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.btn-purple:hover {
+  background-color: #5a0ca0;
+}
+
+.login-card {
+  background-color: #F8F8FF;
+  border-radius: 12px;
+  max-width: 400px;
+  width: 100%;
+  padding: 1.5rem;
+}
+
+.form-label {
+  color: #2F4F4F;
+  font-weight: 500;
+}
+
+.alert {
+  font-size: 0.9rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+}
+
+.modal-content {
+  border-radius: 12px;
+  background-color: #F8F8FF;
+}
+
+.modal-header.bg-purple {
+  border-bottom: none;
+}
+
+.btn-close-white {
+  filter: invert(1);
+}

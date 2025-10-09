@@ -1,0 +1,11 @@
+.btn-purple {
+  background-color: #6a11cb;
+  border-color: #6a11cb;
+  color: #fff;
+}
+
+.btn-purple:hover {
+  background-color: #5011a8;
+  border-color: #5011a8;
+  color: #fff;
+}

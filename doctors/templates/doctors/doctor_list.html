@@ -1,0 +1,38 @@
+{% extends 'home/base.html' %}
+{% load static %}  {# Enables use of the static tag for default image fallback #}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4 text-purple">Available Doctors</h2>
+
+  <div class="row">
+    {% for doctor in doctors %}
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          {% if doctor.photo %}
+            <img src="{{ doctor.photo.url }}" class="card-img-top" alt="{{ doctor.full_name }}">
+          {% else %}
+            <img src="{% static 'default-doctor.png' %}" class="card-img-top" alt="Default Doctor">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ doctor.full_name }}</h5>
+            <p class="card-text text-muted">
+              <strong>Specialization:</strong> {{ doctor.specialization }}<br>
+              <strong>Department:</strong> {{ doctor.department.name }}<br>
+              <strong>Experience:</strong> {{ doctor.experience_years }} years
+            </p>
+            <a href="{% url 'doctors:doctor-detail' doctor.pk %}" class="btn btn-purple btn-sm">View Profile</a>
+            <a href="{% url 'appointments:create' doctor.pk %}" class="btn btn-outline-primary btn-sm ms-2">
+              Book Appointment
+            </a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12 text-center">
+        <p class="text-muted">No doctors available at the moment.</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

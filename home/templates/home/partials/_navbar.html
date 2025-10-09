@@ -1,0 +1,43 @@
+<nav class="navbar navbar-expand-lg sticky-top" style="background-color: #85BAA1; z-index: 9999;" role="navigation">
+  <div class="container-fluid px-4">
+
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold text-white" href="/">
+      <i class="bi bi-heart-pulse-fill me-1"></i> AshaVita Hospital
+    </a>
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible Content -->
+    <div class="collapse navbar-collapse justify-content-between align-items-center" id="navbarContent">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link text-white fw-medium" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link text-white fw-medium" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link text-white fw-medium" href="#departments">Departments</a></li>
+        <li class="nav-item"><a class="nav-link text-white fw-medium" href="#our-team">Our Team</a></li>
+        <li class="nav-item"><a class="nav-link text-white fw-medium" href="#gallery">Gallery</a></li>
+    
+      </ul>
+
+      <!-- Auth Buttons -->
+      <div class="d-flex gap-2">
+        {% if user.is_authenticated %}
+          <a href="{% url 'accounts:profile' %}" class="btn btn-outline-light fw-medium">
+            <i class="bi bi-person-circle me-1"></i> {{ user.first_name }}
+          </a>
+        {% else %}
+          <a href="#" class="btn btn-outline-light fw-medium" data-bs-toggle="modal" data-bs-target="#loginModal">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+          </a>
+          <a href="{% url 'patients:patient-register' %}" class="btn btn-outline-light fw-medium">
+            <i class="bi bi-person-plus-fill me-1"></i> Register
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</nav>

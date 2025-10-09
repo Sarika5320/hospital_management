@@ -1,0 +1,18 @@
+/* static/css/style.css */
+
+.navbar-brand {
+  font-weight: bold;
+  color: #007bff;
+}
+
+.navbar {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nav-link:hover {
+  color: #0056b3;
+}
+
+.btn-outline-danger {
+  border-radius: 4px;
+}

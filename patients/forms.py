@@ -1,29 +1,89 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth.models import User
-from .models import Patient
+from django.contrib.auth import get_user_model
+
+User = get_user_model()
 
 class PatientRegistrationForm(UserCreationForm):
-    # Patient-specific fields
-    name = forms.CharField(max_length=100, widget=forms.TextInput(attrs={'placeholder': 'Full Name'}))
+    # Patient's full name
+    name = forms.CharField(widget=forms.TextInput(attrs={
+        'placeholder': 'Full Name',
+        'class': 'form-control',
+        'autocomplete': 'name'
+    }))
+
+    # Date of birth (used instead of age)
     dob = forms.DateField(widget=forms.DateInput(attrs={
         'type': 'date',
         'class': 'form-control',
-        'placeholder': 'Date of Birth'
+        'autocomplete': 'bday'
     }))
-    gender = forms.ChoiceField(choices=[('Male', 'Male'), ('Female', 'Female'), ('Other', 'Other')],
-                               widget=forms.Select(attrs={'placeholder': 'Select Gender'}))
-    email = forms.EmailField(widget=forms.EmailInput(attrs={'placeholder': 'Email Address'}))
-    phone = forms.CharField(max_length=15, widget=forms.TextInput(attrs={'placeholder': 'Phone Number'}))
-    address = forms.CharField(widget=forms.Textarea(attrs={'placeholder': 'Residential Address'}))
-    city = forms.CharField(max_length=50, initial='', widget=forms.TextInput(attrs={'placeholder': 'City'}))
-    state = forms.CharField(max_length=50, initial='', widget=forms.TextInput(attrs={'placeholder': 'State'}))
-    pin_code = forms.CharField(max_length=20, initial='', widget=forms.TextInput(attrs={'placeholder': 'PIN Code'}))
-    country = forms.CharField(max_length=50, initial='', widget=forms.TextInput(attrs={'placeholder': 'Country'}))
 
-    class Meta(UserCreationForm.Meta):# type: ignore
+    # Gender selection (optional)
+    gender = forms.ChoiceField(
+        choices=[('', 'Select Gender'), ('Male', 'Male'), ('Female', 'Female'), ('Other', 'Other')],
+        widget=forms.Select(attrs={'class': 'form-control'})
+    )
 
-        model = User
-        fields = ['username', 'password1', 'password2',
-                  'name', 'dob', 'gender', 'email', 'phone',
-                  'address', 'city', 'state', 'pin_code', 'country']
+    # Patient's phone number
+    phone = forms.CharField(widget=forms.TextInput(attrs={
+        'placeholder': 'Phone Number',
+        'class': 'form-control',
+        'autocomplete': 'tel'
+    }))
+
+    # Address field (multi-line)
+    address = forms.CharField(widget=forms.Textarea(attrs={
+        'placeholder': 'Address',
+        'class': 'form-control',
+        'rows': 2
+    }))
+
+    # City name
+    city = forms.CharField(widget=forms.TextInput(attrs={
+        'placeholder': 'City',
+        'class': 'form-control'
+    }))
+
+    # State name
+    state = forms.CharField(widget=forms.TextInput(attrs={
+        'placeholder': 'State',
+        'class': 'form-control'
+    }))
+
+    # Postal code
+    pin_code = forms.CharField(widget=forms.TextInput(attrs={
+        'placeholder': 'PIN Code',
+        'class': 'form-control'
+    }))
+
+    # Country name
+    country = forms.CharField(widget=forms.TextInput(attrs={
+        'placeholder': 'Country',
+        'class': 'form-control'
+    }))
+
+    # Email used for login and communication
+    email = forms.EmailField(widget=forms.EmailInput(attrs={
+        'class': 'form-control',
+        'placeholder': 'Email',
+        'autocomplete': 'email'
+    }))
+
+    # Password field (handled by UserCreationForm)
+    password1 = forms.CharField(label="Password", widget=forms.PasswordInput(attrs={
+        'class': 'form-control',
+        'placeholder': 'Password',
+        'autocomplete': 'new-password'
+    }))
+
+    # Confirm password field
+    password2 = forms.CharField(label="Confirm Password", widget=forms.PasswordInput(attrs={
+        'class': 'form-control',
+        'placeholder': 'Confirm Password',
+        'autocomplete': 'new-password'
+    }))
+
+    class Meta(UserCreationForm.Meta):  # type: ignore
+        model = User  # Custom user model
+        fields = ['email', 'password1', 'password2']  # Only user fields handled here

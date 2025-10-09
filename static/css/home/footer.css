@@ -1,0 +1,30 @@
+/* footer.css — Footer layout, links, brand spacing */
+
+footer {
+  background-color: #CEEDDB;
+  color: #003366;
+  padding: 2rem 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  border-top: 1px solid #ccc;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.05);
+}
+
+footer h5, footer h6 {
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+footer a {
+  color: #003366;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-brand {
+  padding-left: 2rem;
+}
+footer a:hover {
+  color: #007bff;
+  text-decoration: underline;
+}
