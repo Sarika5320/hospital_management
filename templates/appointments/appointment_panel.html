@@ -1,0 +1,10 @@
+<div class="card mt-4">
+  <div class="card-header">Today’s Appointments</div>
+  <ul class="list-group list-group-flush">
+    {% for appointment in today_appointments_list %}
+    <li class="list-group-item">{{ appointment.patient.full_name }} with {{ appointment.doctor.name }} at {{ appointment.time }}</li>
+    {% empty %}
+    <li class="list-group-item text-muted">No appointments today</li>
+    {% endfor %}
+  </ul>
+</div>

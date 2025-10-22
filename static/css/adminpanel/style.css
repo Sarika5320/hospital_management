@@ -1,0 +1,35 @@
+body {
+  background-color: #f9f9f9;
+  font-family: 'Segoe UI', sans-serif;
+}
+h1, h2, h3 {
+  color: #007bff;
+}
+.card {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  border: none;
+  border-radius: 0.5rem;
+}
+/* ===================== */
+/* Toast Notifications   */
+/* ===================== */
+
+.toast-body {
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.toast {
+  box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+  border-radius: 0.5rem;
+}
+
+.toast-success {
+  background-color: #198754;
+  color: #fff;
+}
+
+.toast-error {
+  background-color: #dc3545;
+  color: #fff;
+}

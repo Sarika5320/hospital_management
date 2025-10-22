@@ -1,0 +1,61 @@
+{% extends "doctors/base/navbar.html" %}
+
+{% block head %}
+  {% include 'home/header.html' %}
+{% endblock %}
+
+{% block content %}
+<div class="d-flex">
+  {% include "doctors/base/sidebar.html" %}
+
+  <main class="flex-grow-1 p-4">
+    {% include "doctors/shared/_alerts.html" %}
+
+    <h2 class="mb-4">Dashboard</h2>
+
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+      <div class="col">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">Manage Doctors</h5>
+            <p class="card-text">View, add, or edit doctor profiles and assignments.</p>
+            <a href="{% url 'doctors:doctor-list' %}" class="btn btn-outline-primary">View Doctors</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">Manage Services</h5>
+            <p class="card-text">Add or update medical services offered by departments.</p>
+            <a href="{% url 'doctors:service-list' %}" class="btn btn-outline-success">View Services</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">Departments</h5>
+            <p class="card-text">Explore or update department details and specialties.</p>
+            <a href="{% url 'doctors:department-list' %}" class="btn btn-outline-secondary">View Departments</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">Appointments</h5>
+            <p class="card-text">Track upcoming appointments and patient schedules.</p>
+            <a href="{% url 'doctors:appointments' %}" class="btn btn-outline-info">View Appointments</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% include "doctors/base/footer.html" %}
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+<div class="col">
+  <div class="card h-100 shadow-sm border-0">
+    <div class="card-body">
+      <h5 class="card-title fw-semibold">{{ doctor.name }}</h5>
+      <p class="text-muted mb-1">{{ doctor.department.name }}</p>
+      <p class="small">{{ doctor.bio|truncatewords:20 }}</p>
+    </div>
+    <div class="card-footer bg-white border-0">
+      <a href="{% url 'doctors:doctor-detail' doctor.id %}" class="btn btn-outline-secondary btn-sm">
+        View Profile
+      </a>
+    </div>
+  </div>
+</div>

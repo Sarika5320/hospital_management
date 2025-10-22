@@ -1,0 +1,30 @@
+<div class="row row-cols-1 row-cols-md-3 g-4">
+  {% for service in services %}
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0">
+        {% if service.icon %}
+          <img src="{{ service.icon.url }}" class="card-img-top" alt="{{ service.name }}">
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title fw-semibold text-primary">{{ service.name }}</h5>
+          <p class="text-muted mb-1">
+            {{ service.department.name|default:"—" }}
+          </p>
+          <p class="small text-secondary">
+            {{ service.description|default:"No description provided."|truncatewords:20 }}
+          </p>
+        </div>
+        <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center">
+          <span class="fw-bold text-dark">₹{{ service.price }}</span>
+          <a href="{% url 'doctors:service-detail' service.id %}" class="btn btn-outline-primary btn-sm">
+            Discover Service
+          </a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col">
+      <div class="alert alert-warning text-center w-100">No services available.</div>
+    </div>
+  {% endfor %}
+</div>

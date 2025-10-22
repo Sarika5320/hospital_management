@@ -1,0 +1,74 @@
+{% extends 'shared/base.html' %}
+{% block content %}
+
+{% if user.is_authenticated and user.is_staff %}
+  <script>
+    window.location.href = "/admin/";
+  </script>
+{% else %}
+
+<!-- Hero Section -->
+<section id="hero" class="py-5 bg-light text-center" data-spa-section>
+  <div class="container">
+    {% include 'home/partials/_hero.html' %}
+  </div>
+</section>
+
+<!-- Carousel (optional) 
+{# Uncomment when ready
+<section id="carousel" class="py-5 bg-white" data-spa-section>
+  <div class="container">
+    {% include 'home/partials/_carousel.html' %}
+  </div>
+</section>
+#}-->
+
+<!-- Services -->
+<section id="services" class="py-5 bg-light" data-spa-section>
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-purple">Our Services</h2>
+      <p class="text-muted">Comprehensive care designed for every patient journey.</p>
+    </div>
+    {% include 'home/partials/_services.html' %}
+  </div>
+</section>
+
+<!-- Departments -->
+<section id="departments" class="py-5 bg-white" data-spa-section>
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-purple">Departments</h2>
+      <p class="text-muted">Explore our specialized medical units and expert teams.</p>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      {% for dept in departments %}
+        <div class="col">
+          <div class="bg-white text-center p-4 shadow-sm rounded h-100 d-flex flex-column justify-content-between department-card">
+            {% if dept.icon %}
+              <img src="{{ dept.icon.url }}" alt="{{ dept.name }}" style="height: 60px; object-fit: contain;">
+            {% endif %}
+            <h5 class="fw-semibold text-purple mt-3">{{ dept.name }}</h5>
+            <p class="small text-muted">{{ dept.description }}</p>
+            <a href="{% url 'departments:detail' dept.id %}" class="btn btn-outline-primary mt-3">Discover Care</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Our Team -->
+<section id="our-team" class="py-5 bg-light" data-spa-section>
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-purple">Meet Our Team</h2>
+      <p class="text-muted">Compassionate professionals dedicated to your care.</p>
+    </div>
+    {% include 'home/partials/_team.html' %}
+  </div>
+</section>
+
+{% endif %}
+{% endblock %}

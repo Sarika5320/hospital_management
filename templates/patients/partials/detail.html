@@ -1,0 +1,34 @@
+{% extends 'adminpanel/base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">{{ patient.name }}</h4>
+      <a href="{% url 'adminpanel:patient-edit' patient.pk %}" class="btn btn-light btn-sm">Edit</a>
+    </div>
+    <div class="card-body">
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item"><strong>Gender:</strong> {{ patient.gender|default:"—" }}</li>
+        <li class="list-group-item"><strong>Age:</strong> {{ patient.age|default:"—" }}</li>
+        <li class="list-group-item"><strong>Phone:</strong> {{ patient.phone|default:"—" }}</li>
+        <li class="list-group-item">
+          <strong>Department:</strong>
+          {{ patient.department.name|default:"—" }}
+        </li>
+        <li class="list-group-item">
+          <strong>Registered On:</strong>
+          {{ patient.created_at|date:"F j, Y" }}
+        </li>
+        <li class="list-group-item">
+          <strong>Address:</strong>
+          {{ patient.address|default:"—" }}
+        </li>
+        <li class="list-group-item">
+          <strong>Location:</strong>
+          {{ patient.city }}, {{ patient.state }}, {{ patient.country }}
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

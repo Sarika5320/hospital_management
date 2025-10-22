@@ -1,0 +1,60 @@
+{% extends "'shared/base.html'" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2 class="mb-4">Book a Service</h2>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="row g-3">
+
+      <!-- Service Name (read-only) -->
+      <div class="col-md-6">
+        <label class="form-label">Service</label>
+        <input type="text" class="form-control" value="{{ form.instance.service.name }}" readonly>
+      </div>
+
+      <!-- Doctor Name (read-only with fallback) -->
+      <div class="col-md-6">
+        <label class="form-label">Doctor</label>
+        <input type="text" class="form-control" value="{% if form.instance.service.doctor %}{{ form.instance.service.doctor.full_name }}{% else %}Unassigned{% endif %}" readonly>
+      </div>
+
+      <!-- Date -->
+      <div class="col-md-6">
+        {{ form.date.label_tag }}
+        {{ form.date }}
+        {% if form.date.errors %}
+          <div class="text-danger">{{ form.date.errors }}</div>
+        {% endif %}
+      </div>
+
+      <!-- Time Slot -->
+      <div class="col-md-6">
+        {{ form.time.label_tag }}
+        {{ form.time }}
+        {% if form.time.errors %}
+          <div class="text-danger">{{ form.time.errors }}</div>
+        {% endif %}
+      </div>
+
+      <!-- Submit Button -->
+      <div class="col-12 mt-4">
+        <button type="submit" class="btn btn-primary">Confirm Booking</button>
+        <a href="{% url 'home:home' %}" class="btn btn-secondary ms-2">Cancel</a>
+      </div>
+
+    </div>
+  </form>
+</div>
+{% endblock %}

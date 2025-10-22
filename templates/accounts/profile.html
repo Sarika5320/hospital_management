@@ -1,0 +1,75 @@
+{% extends "shared/base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <!-- Header -->
+          <div class="text-center mb-4">
+            <i class="bi bi-person-circle text-primary" style="font-size: 4rem;"></i>
+            <h3 class="mt-3 text-primary fw-bold">Welcome, {{ user.first_name }}</h3>
+            <p class="text-muted">Here’s your complete profile overview</p>
+          </div>
+
+          <!-- Account Info -->
+          <div class="mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="text-secondary mb-2">Account Info</h5>
+              <a href="{% url 'accounts:profile-update' %}" class="btn btn-sm btn-outline-primary">
+                <i class="bi bi-pencil-square me-1"></i> Edit Profile
+              </a>
+            </div>
+            <ul class="list-group list-group-flush text-start">
+              <li class="list-group-item"><strong>Email:</strong> <span class="text-muted">{{ user.email }}</span></li>
+              <li class="list-group-item"><strong>Username:</strong> <span class="text-muted">{{ user.username }}</span></li>
+              <li class="list-group-item"><strong>Joined:</strong> <span class="text-muted">{{ user.date_joined|date:"M d, Y" }}</span></li>
+            </ul>
+          </div>
+
+          <!-- Patient Info -->
+          {% if patient %}
+            <div class="mb-4">
+              <h5 class="text-secondary mb-2">Health Profile</h5>
+              <ul class="list-group list-group-flush text-start">
+                <li class="list-group-item"><strong>Full Name:</strong> <span class="text-muted">{{ patient.full_name }}</span></li>
+                <li class="list-group-item"><strong>Phone:</strong> <span class="text-muted">{{ patient.phone }}</span></li>
+                <li class="list-group-item"><strong>Gender:</strong> <span class="text-muted">{{ patient.gender }}</span></li>
+                <li class="list-group-item"><strong>DOB:</strong> <span class="text-muted">{{ patient.dob|date:"M d, Y" }} ({{ patient.age }} yrs)</span></li>
+                <li class="list-group-item"><strong>Address:</strong> <span class="text-muted">{{ patient.address }}</span></li>
+                <li class="list-group-item"><strong>City:</strong> <span class="text-muted">{{ patient.city }}</span></li>
+                <li class="list-group-item"><strong>State:</strong> <span class="text-muted">{{ patient.state }}</span></li>
+                <li class="list-group-item"><strong>PIN Code:</strong> <span class="text-muted">{{ patient.pin_code }}</span></li>
+                <li class="list-group-item"><strong>Country:</strong> <span class="text-muted">{{ patient.country }}</span></li>
+                {% if patient.department %}
+                  <li class="list-group-item"><strong>Department:</strong> <span class="text-muted">{{ patient.department.name }}</span></li>
+                {% endif %}
+              </ul>
+            </div>
+          {% else %}
+            <div class="alert alert-warning text-start">
+              No patient profile found. <a href="{% url 'patients:patient-register' %}">Register now</a>.
+            </div>
+          {% endif %}
+
+          <!-- Navigation -->
+          <div class="text-center mt-4">
+            <a href="{% url 'patients:patient-dashboard' %}" class="btn btn-outline-secondary me-2">
+              <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+            <form method="POST" action="{% url 'accounts:logout' %}" class="d-inline">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-outline-danger">
+                <i class="bi bi-box-arrow-right me-1"></i> Logout
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

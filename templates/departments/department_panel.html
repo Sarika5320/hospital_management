@@ -1,0 +1,10 @@
+<div class="card mt-4">
+  <div class="card-header">Departments</div>
+  <ul class="list-group list-group-flush">
+    {% for dept in departments %}
+    <li class="list-group-item">{{ dept.name }} — {{ dept.description }}</li>
+    {% empty %}
+    <li class="list-group-item text-muted">No departments available</li>
+    {% endfor %}
+  </ul>
+</div>

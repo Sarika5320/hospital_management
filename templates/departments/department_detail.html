@@ -1,0 +1,58 @@
+{% extends 'shared/base.html' %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <h2 class="fw-bold text-purple mb-4">{{ department.name }}</h2>
+    {% if department.description %}
+      <p class="text-muted mb-4">{{ department.description }}</p>
+    {% endif %}
+
+    <!-- Doctors -->
+    <h3 class="fw-bold text-purple mt-4">Our Specialists</h3>
+    <div class="row">
+      {% for doctor in doctors %}
+        <div class="col-md-6 mb-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">{{ doctor.full_name }}</h5>
+              <p class="text-muted">{{ doctor.specialization }}</p>
+              <p><strong>Available Days:</strong> {{ doctor.available_days|join:", " }}</p>
+              <p><strong>Time Slots:</strong> {{ doctor.available_time_slots|join:", " }}</p>
+              <a href="{% url 'appointments:book' doctor.id %}" class="btn btn-success">Book Appointment</a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p>No doctors available in this department.</p>
+      {% endfor %}
+    </div>
+
+    <!-- Services -->
+    <h3 class="fw-bold text-purple mt-5">Services Offered</h3>
+    <div class="row row-cols-1 row-cols-md-2 g-4 mt-3">
+      {% for service in services %}
+        <div class="col">
+          <div class="card shadow-sm h-100 department-card">
+            <div class="card-body">
+              <div class="d-flex align-items-center mb-2">
+                <i class="bi bi-clipboard2-pulse-fill text-primary fs-4 me-2"></i>
+                <h5 class="card-title mb-0">{{ service.name }}</h5>
+              </div>
+              <p class="text-muted mt-2">{{ service.description }}</p>
+              <p><strong>Price:</strong> ₹{{ service.price }}</p>
+
+              {% if service.category %}
+                <span class="badge bg-info text-dark">{{ service.get_category_display }}</span>
+              {% endif %}
+
+              <a href="#" class="btn btn-outline-success mt-3 disabled">Book Service</a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-muted">No services listed for this department yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

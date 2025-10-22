@@ -1,0 +1,59 @@
+{% extends "shared/base.html" %}
+{% block content %}
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+          <h4 class="mb-0">{{ service.name }}</h4>
+          <a href="{% url 'doctors:service-list' %}" class="btn btn-light btn-sm">Back to Services</a>
+        </div>
+        <div class="card-body">
+          <dl class="row mb-0">
+            <dt class="col-sm-4">Department</dt>
+            <dd class="col-sm-8">{{ service.department.name }}</dd>
+
+            <dt class="col-sm-4">Doctor</dt>
+            <dd class="col-sm-8">Dr. {{ service.doctor.get_full_name }}</dd>
+
+            <dt class="col-sm-4">Description</dt>
+            <dd class="col-sm-8">{{ service.description }}</dd>
+
+            <dt class="col-sm-4">Fee</dt>
+            <dd class="col-sm-8">
+              {% if service.fee %}
+                ₹{{ service.fee }}
+              {% else %}
+                <span class="text-success">Free</span>
+              {% endif %}
+            </dd>
+
+            <dt class="col-sm-4">Duration</dt>
+            <dd class="col-sm-8">{{ service.duration }} minutes</dd>
+
+            <dt class="col-sm-4">Created On</dt>
+            <dd class="col-sm-8">{{ service.created_at|date:"d M Y, H:i" }}</dd>
+          </dl>
+
+          <div class="mt-4">
+            <a href="{% url 'appointments:book-service' service.pk %}" class="btn btn-outline-success">Book Service</a>
+          </div>
+
+          {% if related_doctors %}
+          <hr>
+          <h5 class="mt-4">Other Doctors in {{ service.department.name }}</h5>
+          <ul class="list-group">
+            {% for doctor in related_doctors %}
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Dr. {{ doctor.get_full_name }}
+                <span class="text-muted">{{ doctor.specialization }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

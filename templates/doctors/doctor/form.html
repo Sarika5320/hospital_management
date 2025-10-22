@@ -1,0 +1,112 @@
+{% extends 'adminpanel/base.html' %}
+{% load form_tags %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">{% if form.instance.pk %}Edit{% else %}Add{% endif %} Doctor</h4>
+      <a href="{% url 'adminpanel:doctor-list' %}" class="btn btn-light btn-sm">Cancel</a>
+    </div>
+
+    <div class="card-body">
+      <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+
+        <!-- Identity Section -->
+        <h5 class="mb-3 text-muted">👤 Identity</h5>
+        <div class="row gy-2">
+          {% for field in form.visible_fields %}
+            {% if field.name not in custom_fields %}
+              <div class="col-md-6">
+                <label class="form-label">{{ field.label }}</label>
+                {{ field|add_class:"form-control" }}
+                {% if field.help_text %}
+                  <div class="form-text">{{ field.help_text }}</div>
+                {% endif %}
+                {% if field.errors %}
+                  <div class="text-danger small">{{ field.errors }}</div>
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <!-- Availability Section -->
+        <h5 class="mt-4 mb-3 text-muted">📅 Availability</h5>
+        <div class="row gy-2">
+          <!-- Active Toggle -->
+          <div class="col-md-6">
+            <label class="form-label d-block">Status</label>
+            <div class="form-check form-switch">
+              {{ form.is_active }}
+              <label class="form-check-label ms-2">{{ form.is_active.label }}</label>
+            </div>
+          </div>
+
+          <!-- Available Days -->
+          <div class="col-md-6">
+            <label class="form-label">Available Days</label>
+            <div class="border rounded p-2">
+              <div class="d-flex flex-wrap gap-2">
+                {% for checkbox in form.available_days %}
+                  <div class="form-check form-check-inline">
+                    {{ checkbox.tag }}
+                    <label class="form-check-label">{{ checkbox.choice_label }}</label>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+
+          <!-- Available Time Slots -->
+          <div class="col-md-12">
+            <label class="form-label">Available Time Slots</label>
+            <div class="border rounded p-2">
+              <div class="d-flex flex-wrap gap-2">
+                {% for checkbox in form.available_time_slots %}
+                  <div class="form-check">
+                    {{ checkbox.tag }}
+                    <label class="form-check-label">{{ checkbox.choice_label }}</label>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Section -->
+        <h5 class="mt-4 mb-3 text-muted">📝 Profile</h5>
+        <div class="row gy-2">
+          <!-- Bio -->
+          <div class="col-md-12">
+            <label class="form-label">Bio</label>
+            {{ form.bio|add_class:"form-control" }}
+            {% if form.bio.errors %}
+              <div class="text-danger small">{{ form.bio.errors }}</div>
+            {% endif %}
+          </div>
+
+          <!-- Photo -->
+          <div class="col-md-6">
+            <label class="form-label">Photo</label>
+            {% if form.instance.photo %}
+              <div class="mb-2">
+                <img src="{{ form.instance.photo.url }}" class="img-thumbnail" style="max-height: 150px;">
+              </div>
+            {% endif %}
+            {{ form.photo|add_class:"form-control" }}
+            {% if form.photo.errors %}
+              <div class="text-danger small">{{ form.photo.errors }}</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="d-flex justify-content-end mt-4 gap-2">
+          <button type="submit" class="btn btn-success">💾 Save Doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

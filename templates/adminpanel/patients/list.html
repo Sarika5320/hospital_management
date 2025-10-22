@@ -1,0 +1,63 @@
+{% extends 'adminpanel/base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">👥 Patient List</h4>
+      <a href="{% url 'adminpanel:admin-dashboard' %}" class="btn btn-light btn-sm">Back to Dashboard</a>
+    </div>
+
+    <div class="card-body">
+      {% if patients %}
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for patient in patients %}
+                <tr>
+                  <td>{{ forloop.counter }}</td>
+                  <td>{{ patient.full_name }}</td>
+                  <td>{{ patient.age }}</td>
+                  <td>{{ patient.gender }}</td>
+                  <td>{{ patient.email }}</td>
+                  <td>{{ patient.phone }}</td>
+                  <td>
+                    {% if patient.is_active %}
+                      <span class="badge bg-success">Active</span>
+                    {% else %}
+                      <span class="badge bg-secondary">Inactive</span>
+                    {% endif %}
+                  </td>
+                  <td class="text-nowrap">
+                    <a href="{% url 'adminpanel:patient-detail' patient.pk %}" class="btn btn-sm btn-outline-primary">View</a>
+                    <a href="{% url 'adminpanel:patient-edit' patient.pk %}" class="btn btn-sm btn-outline-warning">Edit</a>
+                    <form action="{% url 'adminpanel:patient-delete' patient.pk %}" method="post" class="d-inline">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure you want to delete this patient?');">Delete</button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="alert alert-info text-center">
+          No patients found. Try adding one or adjusting filters.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

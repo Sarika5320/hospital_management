@@ -1,0 +1,31 @@
+<!-- doctors/templates/doctors/doctor_panel.html -->
+<div class="card shadow-sm h-100">
+  <div class="card-header d-flex justify-content-between align-items-center bg-primary text-white">
+    <div>
+      <i class="bi bi-person-badge me-2"></i> Active Doctors
+    </div>
+    <span class="badge bg-light text-dark">{{ doctor_count }} total</span>
+  </div>
+
+  <div class="card-body">
+    {% if active_doctors %}
+      <ul class="list-group list-group-flush" style="max-height: 250px; overflow-y: auto;">
+        {% for doctor in active_doctors %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+              <strong>{{ doctor.user.get_full_name }}</strong><br>
+              <small class="text-muted">{{ doctor.specialty }}</small>
+            </div>
+            {% if doctor.user and doctor.user.id %}
+              <a href="{% url 'adminpanel:account-view' doctor.user.id %}" class="btn btn-sm btn-outline-primary">View</a>
+            {% else %}
+            <span class="text-muted small">No user linked</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-muted mb-0">No active doctors found.</p>
+    {% endif %}
+  </div>
+</div>

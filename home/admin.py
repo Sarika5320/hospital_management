@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import CarouselSlide,Service, TeamMember
+from .models import CarouselSlide,TeamMember
 
 
 # Register your models here.
@@ -7,13 +7,6 @@ from .models import CarouselSlide,Service, TeamMember
 class CarouselSlideAdmin(admin.ModelAdmin):
     list_display = ('title', 'is_active', 'order')
     list_editable = ('is_active', 'order')
-
-@admin.register(Service)
-class ServiceAdmin(admin.ModelAdmin):
-    list_display = ('title', 'is_featured')
-    list_editable = ('is_featured',)
-    search_fields = ('title', 'description')
-    list_filter = ('is_featured',)
 
 @admin.register(TeamMember)
 class TeamMemberAdmin(admin.ModelAdmin):

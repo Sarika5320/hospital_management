@@ -1,0 +1,61 @@
+{% extends 'adminpanel/base.html' %}
+{% block content %}
+<div class="container-fluid pt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">Appointments</h2>
+    <a href="{% url 'adminpanel:appointment-add' %}" class="btn btn-info">
+      <i class="bi bi-calendar-plus me-2"></i> Book Appointment
+    </a>
+  </div>
+
+  {% if appointments %}
+  <div class="table-responsive">
+    <table class="table table-hover shadow-sm bg-white align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Patient</th>
+          <th>Doctor</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Status</th>
+          <th class="text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for appointment in appointments %}
+        <tr>
+          <td>{{ appointment.patient.full_name|default:"—" }}</td>
+          <td>{{ appointment.doctor.full_name|default:"—" }}</td>
+          <td>{{ appointment.date }}</td>
+          <td>{{ appointment.time }}</td>
+          <td>
+            <span class="badge 
+              {% if appointment.status == 'Scheduled' %}bg-success
+              {% elif appointment.status == 'Rescheduled' %}bg-warning
+              {% elif appointment.status == 'Cancelled' %}bg-danger
+              {% elif appointment.status == 'Completed' %}bg-secondary
+              {% else %}bg-light text-dark{% endif %}">
+              {{ appointment.status }}
+            </span>
+          </td>
+          <td class="text-center">
+            <a href="{% url 'adminpanel:appointment-detail' appointment.pk %}" class="btn btn-sm btn-outline-primary" title="View">
+              <i class="bi bi-eye"></i>
+            </a>
+            <a href="{% url 'adminpanel:appointment-edit' appointment.pk %}" class="btn btn-sm btn-outline-secondary" title="Edit">
+              <i class="bi bi-pencil"></i>
+            </a>
+            <a href="{% url 'adminpanel:appointment-delete' appointment.pk %}" class="btn btn-sm btn-outline-danger" title="Delete">
+              <i class="bi bi-trash"></i>
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="alert alert-warning text-center">No appointments found.</div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% load static %}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}AshaVita Hospital{% endblock %}</title>
+
+<!-- Bootstrap & Icons -->
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- AOS Animation Library -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<!-- Modular CSS -->
+<!-- Global -->
+<link rel="stylesheet" href="{% static 'css/base.css' %}">                      <!-- Global typography, colors -->
+<link rel="stylesheet" href="{% static 'css/layout/style.css' %}">              <!-- Layout-wide resets, cards, buttons -->
+
+<!-- Home -->
+<link rel="stylesheet" href="{% static 'css/home/navbar.css' %}">
+<link rel="stylesheet" href="{% static 'css/home/homepage.css' %}">
+<link rel="stylesheet" href="{% static 'css/home/footer.css' %}">
+
+<!-- Dashboards -->
+<link rel="stylesheet" href="{% static 'css/dashboard/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/patients/dashboard.css' %}">
+
+<!-- Accounts -->
+<link rel="stylesheet" href="{% static 'css/accounts/login.css' %}">
+<link rel="stylesheet" href="{% static 'css/accounts/profile.css' %}">
+<link rel="stylesheet" href="{% static 'css/accounts/registration.css' %}">
+
+<!-- App-specific (new additions) -->
+<link rel="stylesheet" href="{% static 'css/appointments/appointments.css' %}">
+<link rel="stylesheet" href="{% static 'css/records/records.css' %}">
+<link rel="stylesheet" href="{% static 'css/adminpanel/style.css' %}">
+
+<!-- Scripts -->
+<script type="module" src="{% static 'js/main.js' %}"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 800,
+    offset: 120,
+    once: true,
+  });
+</script>

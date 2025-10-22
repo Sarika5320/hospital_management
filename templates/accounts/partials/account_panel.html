@@ -1,0 +1,10 @@
+<div class="card mt-4">
+  <div class="card-header">Recent Accounts</div>
+  <ul class="list-group list-group-flush">
+    {% for user in recent_users %}
+    <li class="list-group-item">{{ user.username }} — {{ user.role }}</li>
+    {% empty %}
+    <li class="list-group-item text-muted">No recent accounts</li>
+    {% endfor %}
+  </ul>
+</div>

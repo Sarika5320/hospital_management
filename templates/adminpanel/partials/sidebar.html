@@ -1,0 +1,11 @@
+<div class="bg-light border-end" id="sidebar-wrapper">
+  <div class="sidebar-heading">Admin Panel</div>
+  <div class="list-group list-group-flush">
+    <a href="{% url 'adminpanel:admin-dashboard' %}" class="list-group-item">🏠 Dashboard</a>
+    <a href="{% url 'adminpanel:doctor-list' %}" class="list-group-item">👨‍⚕️ Doctors</a>
+    <a href="{% url 'adminpanel:patient-list' %}" class="list-group-item">🧑‍🦽 Patients</a>
+    <a href="{% url 'adminpanel:appointment-list' %}" class="list-group-item">📅 Appointments</a>
+    <a href="{% url 'adminpanel:department-list' %}" class="list-group-item">🏥 Departments</a>
+    <a href="{% url 'adminpanel:account-list' %}" class="list-group-item">👤 Accounts</a>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+{% extends "doctors/base/navbar.html" %}
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-3">Our Doctors</h2>
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for doctor in doctors %}
+      {% include "doctors/shared/_doctor_card.html" with doctor=doctor %}
+    {% empty %}
+      <p class="text-muted">No doctors available.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

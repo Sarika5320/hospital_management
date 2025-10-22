@@ -1,11 +1,8 @@
 from django.db import models
 
 # Create your models here.
-class Service(models.Model):
-    title = models.CharField(max_length=100)
-    description = models.TextField()
-    icon = models.ImageField(upload_to='services/icons/', blank=True, null=True)
-    is_featured = models.BooleanField(default=False)
+
+    
 
 class TeamMember(models.Model):
     name = models.CharField(max_length=100)

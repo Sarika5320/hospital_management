@@ -19,7 +19,6 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'patients',
     'doctors',
-    'admins',
     'home',
     'appointments',
     'records',
@@ -46,7 +45,7 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / "templates"],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -118,8 +117,8 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 AUTH_USER_MODEL = 'accounts.CustomUser'
 
 # Redirects
-LOGIN_REDIRECT_URL = 'patients:dashboard'
-LOGOUT_REDIRECT_URL = 'home:home'
+LOGIN_REDIRECT_URL = 'index'       #  Always land on homepage first
+LOGOUT_REDIRECT_URL = 'index'      #  After logout, return to homepage
 
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

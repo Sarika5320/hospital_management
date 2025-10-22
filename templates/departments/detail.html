@@ -1,0 +1,26 @@
+{% extends 'adminpanel/base.html' %}
+{% block content %}
+<div class="container mt-4">
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">{{ department.name }}</h4>
+      <!--<a href="{% url 'adminpanel:department-edit' department.pk %}" class="btn btn-light btn-sm">Edit Department</a>-->
+    </div>
+
+    <div class="card-body">
+      <p><strong>Description:</strong> {{ department.description|default:"—" }}</p>
+      <p class="text-muted small">Created: {{ department.created_at|date:"F j, Y" }}</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

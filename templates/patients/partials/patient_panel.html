@@ -1,0 +1,8 @@
+<div class="card">
+  <div class="card-header">Recent Patients</div>
+  <ul class="list-group list-group-flush">
+    {% for patient in recent_patients %}
+    <li class="list-group-item">{{ patient.full_name }} — {{ patient.department.name }}</li>
+    {% endfor %}
+  </ul>
+</div>
